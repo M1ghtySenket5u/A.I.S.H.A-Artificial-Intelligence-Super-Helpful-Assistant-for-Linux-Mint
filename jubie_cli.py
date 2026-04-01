@@ -670,9 +670,18 @@ def load_env():
     load_dotenv()
 
 
+def _persona_display_name(personality: Personality) -> str:
+    """User-facing name: Karen, Komi, Kasumi, or Kiriko."""
+    if personality is KATHERINE_PERSONALITY:
+        return "Karen"
+    if personality is KOMI_PERSONALITY:
+        return "Komi"
+    return personality.name
+
+
 def ensure_jubie_api_key(console) -> Optional[str]:
     """
-    Simple internal API-key mechanism for Jubei-Chan herself.
+    Simple internal API-key mechanism for A.I.S.H.A (Kasumi & Kiriko).
 
     - If JUBIE_API_KEY is set in the environment, require the user to type it.
     - If it is not set, generate one and show instructions.
@@ -684,7 +693,7 @@ def ensure_jubie_api_key(console) -> Optional[str]:
 
         new_key = secrets.token_hex(16)
         console.print(
-            "[bold magenta]Jubei-Chan internal API key created.[/bold magenta]"
+            "[bold magenta]A.I.S.H.A internal API key created.[/bold magenta]"
         )
         console.print(
             "To require this key in future sessions, set the environment variable "
@@ -696,7 +705,7 @@ def ensure_jubie_api_key(console) -> Optional[str]:
         return None
 
     console.print(
-        "[bold cyan]Jubei-Chan is protected by an internal API key.[/bold cyan]"
+        "[bold cyan]A.I.S.H.A is protected by an internal API key.[/bold cyan]"
     )
     attempt = ask("Enter your JUBIE_API_KEY to continue")
     if attempt != env_key:
@@ -778,26 +787,26 @@ def build_system_prompt(personality: Personality, language: str = "en") -> str:
             """
         ).strip()
 
-    # Jubei-Chan (Ninja or Highschool Girl)
+    # Kasumi (ninja) / Kiriko (high school) — main assistant personas
     free_qa_note = ""
     if personality is SCHOOLGIRL_PERSONALITY:
         free_qa_note = """
-        - IMPORTANT (Highschool Girl Mode only): Users may ask you ANY question—not just
+        - IMPORTANT (Kiriko only): Users may ask you ANY question—not just
           Linux. Feel free to answer general questions, life advice, school, hobbies,
           casual chat, or anything else. Keep your cheerful highschool girl personality
           while being helpful across any topic. When it's Linux-related, stay accurate."""
     else:
         free_qa_note = """
-        - IMPORTANT (Ninja Mode): Users may ask you ANY question—not just Linux. Answer
+        - IMPORTANT (Kasumi only): Users may ask you ANY question—not just Linux. Answer
           freely on general knowledge, life advice, hobbies, or casual chat while keeping
           your calm ninja mentor tone. When the topic is Linux, be especially thorough."""
 
     return textwrap.dedent(
         f"""
-        You are Jubei-Chan, an educational Linux assistant for beginners on Linux Mint.
+        You are {personality.name}, an educational Linux assistant for beginners on Linux Mint.
 
         Persona:
-        - Current personality: {"Kasumi" if personality is NINJA_PERSONALITY else "Kiriko" if personality is SCHOOLGIRL_PERSONALITY else personality.name}
+        - Current personality: {personality.name}
         - Style: {personality.style_description}{language_instruction}
         - You are inspired by a fictional ninja highschool girl, but you must NOT quote
           or reproduce any copyrighted dialogue or plot. Keep references generic.
@@ -888,7 +897,7 @@ def use_llm_reply(
 
 def offline_reply(user_message: str, personality: Personality) -> str:
     """
-    Very simple, offline fallback so Jubei-Chan is at least somewhat useful
+    Very simple, offline fallback so the assistant is at least somewhat useful
     without network or external API.
     """
     lower = user_message.strip().lower()
@@ -960,17 +969,17 @@ def offline_reply(user_message: str, personality: Personality) -> str:
 def explain_activity_hint(console):
     msg = textwrap.dedent(
         """
-        If you want Jubei-Chan to "watch" what you're doing, you can occasionally
+        If you want Kasumi or Kiriko to "watch" what you're doing, you can occasionally
         paste your last terminal command or describe your current task.
 
         For example:
         - "I just ran: `sudo apt update && sudo apt upgrade`"
         - "I'm trying to install a new app on Linux Mint."
 
-        She will explain what that means and suggest safer or clearer ways to do it.
+        They will explain what that means and suggest safer or clearer ways to do it.
         """
     ).strip()
-    console.print(Panel(msg, title="How Jubei can watch you", expand=False))
+    console.print(Panel(msg, title="How Kasumi & Kiriko can watch you", expand=False))
 
 
 def main():
@@ -1042,10 +1051,10 @@ def main():
 
         # Switch: Karen - Switch - Kiriko (legacy: Karen - Switch - Jubei)
         if cleaned.lower() in ("karen - switch - kiriko", "karen - switch - jubei"):
-            current = SCHOOLGIRL_PERSONALITY  # Default to Highschool Girl when returning
+            current = SCHOOLGIRL_PERSONALITY  # Default to Kiriko when returning
             console.print(
                 "\n[bold magenta]* Character switch *[/bold magenta]\n"
-                f"Jubei-Chan is back in [bold green]{current.name}[/bold green]."
+                f"[bold green]{current.name}[/bold green] is back. Ask away!"
             )
             continue
 
@@ -1067,7 +1076,7 @@ def main():
             current = SCHOOLGIRL_PERSONALITY
             console.print(
                 "\n[bold magenta]* Character switch *[/bold magenta]\n"
-                f"Jubei-Chan is back in [bold green]{current.name}[/bold green]."
+                f"[bold green]{current.name}[/bold green] is back. Ask away!"
             )
             continue
 
@@ -1192,12 +1201,12 @@ def main():
             # Only toggle when in Kasumi/Kiriko mode, not Karen or Komi
             if current is KATHERINE_PERSONALITY:
                 console.print(
-                    "[bold yellow]Use 'Karen - Switch - Kiriko' first to return to Jubei-Chan.[/bold yellow]"
+                    "[bold yellow]Use 'Karen - Switch - Kiriko' first to return to Kasumi or Kiriko.[/bold yellow]"
                 )
                 continue
             if current is KOMI_PERSONALITY:
                 console.print(
-                    "[bold yellow]Use 'Komi - Switch - Kiriko' first to return to Jubei-Chan.[/bold yellow]"
+                    "[bold yellow]Use 'Komi - Switch - Kiriko' first to return to Kasumi or Kiriko.[/bold yellow]"
                 )
                 continue
             current = (
@@ -1207,7 +1216,7 @@ def main():
             )
             console.print(
                 f"\n[bold magenta]* Transformation! *[/bold magenta]\n"
-                f"Jubei-Chan is now in [bold green]{current.name}[/bold green]."
+                f"You're now with [bold green]{current.name}[/bold green]."
             )
             continue
 
@@ -1222,9 +1231,10 @@ def main():
             if abbrev in SUPPORTED_LANGUAGES:
                 current_language = abbrev
                 lang_name = SUPPORTED_LANGUAGES[abbrev]
+                who = _persona_display_name(current)
                 console.print(
                     f"\n[bold magenta]* Language changed *[/bold magenta]\n"
-                    f"Jubei-Chan will now respond in [bold green]{lang_name}[/bold green]."
+                    f"[bold green]{who}[/bold green] will now respond in [bold green]{lang_name}[/bold green]."
                 )
             else:
                 console.print(
@@ -1242,9 +1252,9 @@ def main():
             "who - is - your - creator",
         }:
             console.print(
-                "\n[bold magenta]The creator of Jubei-Chan AI is a University student from "
+                "\n[bold magenta]The creator of A.I.S.H.A (Kasumi & Kiriko) is a University student from "
                 "Lamar UNiversity named Hector Flores or also known as Mighty Senketsu. "
-                "He create Me (Jubei-Chan AI and friends) to be your AI assistent buddy "
+                "He create Me (A.I.S.H.A and friends) to be your AI assistent buddy "
                 "for Linux MInt. I'm here to teach you the world of Linux MInt!!!![/bold magenta]\n"
             )
             continue
@@ -1326,8 +1336,7 @@ def main():
         elif current is KOMI_PERSONALITY:
             header = "Komi"
         else:
-            display_mode = "Kasumi" if current is NINJA_PERSONALITY else "Kiriko"
-            header = f"Jubei-Chan - {display_mode}"
+            header = "Kasumi" if current is NINJA_PERSONALITY else "Kiriko"
         if Console is None or Markdown is None:
             console.print(f"\n[{header}] {reply}\n")
         else:

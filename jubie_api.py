@@ -38,6 +38,18 @@ load_env()
 console = get_console()
 
 
+def _api_speaker_name(personality_label: str) -> str:
+    """User-facing name for API replies (Karen, Komi, Kasumi, Kiriko)."""
+    lab = (personality_label or "ninja").strip().lower()
+    if lab in {"katherine", "karen"}:
+        return "Karen"
+    if lab == "komi":
+        return "Komi"
+    if lab in {"schoolgirl", "highschool", "highschool_girl", "girl"}:
+        return "Kiriko"
+    return "Kasumi"
+
+
 def _select_personality(label: str) -> Personality:
     label = (label or "").strip().lower()
     if label in {"katherine", "karen"}:
@@ -120,8 +132,7 @@ def chat() -> Any:
                 "character": "jubie",
                 "mode": "schoolgirl",
                 "reply": (
-                    "*Character switch!* Jubei-Chan is back as Kiriko. "
-                    "Ask me anything!"
+                    "*Character switch!* Kiriko is back. Ask me anything!"
                 ),
             }
         )
@@ -152,8 +163,7 @@ def chat() -> Any:
                 "character": "jubei",
                 "mode": "schoolgirl",
                 "reply": (
-                    "*Character switch!* Jubei-Chan is back as Kiriko. "
-                    "Ask me anything!"
+                    "*Character switch!* Kiriko is back. Ask me anything!"
                 ),
             }
         )
@@ -280,7 +290,7 @@ def chat() -> Any:
             return jsonify(
                 {
                     "reply": (
-                        "Use 'Karen - Switch - Kiriko' first to return to Jubei-Chan."
+                        "Use 'Karen - Switch - Kiriko' first to return to Kasumi or Kiriko."
                     ),
                     "mode": "katherine",
                 }
@@ -289,7 +299,7 @@ def chat() -> Any:
             return jsonify(
                 {
                     "reply": (
-                        "Use 'Komi - Switch - Kiriko' first to return to Jubei-Chan."
+                        "Use 'Komi - Switch - Kiriko' first to return to Kasumi or Kiriko."
                     ),
                     "mode": "komi",
                 }
@@ -303,7 +313,7 @@ def chat() -> Any:
                 if new_personality is SCHOOLGIRL_PERSONALITY
                 else "ninja",
                 "reply": (
-                    f"*Transformation!* Jubei-Chan is now in {new_personality.name}. "
+                    f"*Transformation!* You're now with {new_personality.name}. "
                     "Send your next question with this personality."
                 ),
             }
@@ -326,7 +336,7 @@ def chat() -> Any:
                     "language": new_lang,
                     "language_name": lang_name,
                     "reply": (
-                        f"*Language changed!* Jubei-Chan will now respond in {lang_name}. "
+                        f"*Language changed!* {_api_speaker_name(personality_label)} will now respond in {lang_name}. "
                         "Send your next question and it will be answered in that language."
                     ),
                 }
@@ -350,8 +360,8 @@ def chat() -> Any:
             {
                 "easter_egg": "creator",
                 "reply": (
-                    "The creator of Jubei-Chan AI is a University student from Lamar UNiversity named "
-                    "Hector Flores or also known as Mighty Senketsu. He create Me (Jubei-Chan AI and friends) "
+                    "The creator of A.I.S.H.A (Kasumi & Kiriko) is a University student from Lamar UNiversity named "
+                    "Hector Flores or also known as Mighty Senketsu. He create Me (A.I.S.H.A and friends) "
                     "to be your AI assistent buddy for Linux MInt. I'm here to teach you the world of Linux MInt!!!!"
                 ),
             }

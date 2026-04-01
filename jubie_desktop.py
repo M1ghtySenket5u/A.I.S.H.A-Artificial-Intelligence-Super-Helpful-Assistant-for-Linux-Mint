@@ -54,7 +54,7 @@ class JubeiDesktopApp:
         self._load_avatars()
         self._show_avatar_state("greetings")
         self._print_system_message(
-            "Welcome to Jubei-Chan's desktop chat.\n"
+            "Welcome to A.I.S.H.A desktop chat (Kasumi & Kiriko).\n"
             "- Make sure the HTTP server is running: `python jubie_api.py`.\n"
             "- Current mode: Kasumi. Type 'Kiriko - transform' to switch personalities.\n"
             "- Type 'Kasumi - Switch - Karen' or 'Kiriko - Switch - Karen' or "
@@ -296,7 +296,11 @@ class JubeiDesktopApp:
             return "[Karen] "
         if self.mode == "komi":
             return "[Komi] "
-        return f"[Jubei-Chan ({self.mode})] "
+        if self.mode == "ninja":
+            return "[Kasumi] "
+        if self.mode == "schoolgirl":
+            return "[Kiriko] "
+        return f"[{self.mode}] "
 
     def _send_message(self, message: str) -> None:
         payload = {
@@ -358,7 +362,7 @@ class JubeiDesktopApp:
     def _on_close(self) -> None:
         """Show goodbye avatar, then close after a short delay."""
         self._show_avatar_state("goodbye")
-        self._print_system_message("Jubei-Chan is saying goodbye. Closing in 10 seconds...")
+        self._print_system_message("Thanks for chatting with Kasumi & Kiriko. Closing in 10 seconds...")
         self.root.after(10000, self.root.destroy)
 
 

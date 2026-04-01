@@ -70,7 +70,7 @@ Grello - Cinnamon    (opens the Cinnamon themes website)
 
 > Note: The assistant is loosely inspired by familiar character archetypes, but this project does **not** reproduce or distribute any copyrighted dialogue or story content. Characters here are for educational use.
 
-> Some welcome lines in the terminal may still say “Project Jubei” or “Jubei-Chan” inside `jubie_cli.py` / related modules; documentation uses the **A.I.S.H.A** product name.
+> The CLI welcome may still say “Project Jubei”; the assistant personas in ninja and high-school modes are **Kasumi** and **Kiriko** under the **A.I.S.H.A** product name.
 
 ---
 
