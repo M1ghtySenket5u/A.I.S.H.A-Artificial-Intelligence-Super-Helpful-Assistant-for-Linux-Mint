@@ -12,16 +12,16 @@ You can also switch to **Karen** or **Komi**. **Karen** is inspired by [Miyuki K
 Switch between Kasumi and Kiriko:
 
 ```text
-Jubei - transform
+Kiriko - transform
 ```
 
-Switch to Karen or Komi, or back to the main assistant (returns in **Kiriko** mode):
+Switch to Karen or Komi, or back to the main assistant (returns in **Kiriko** mode). From Kasumi or Kiriko you can use **either** `Kasumi - Switch - …` or `Kiriko - Switch - …`:
 
 ```text
-Jubei - Switch - Karen    (activates Karen)
-Karen - Switch - Jubei    (returns to Kiriko mode)
-Jubei - Switch - Komi     (activates Komi)
-Komi - Switch - Jubei     (returns to Kiriko mode)
+Kasumi - Switch - Karen    (activates Karen; Kiriko - Switch - Karen also works)
+Karen - Switch - Kiriko    (returns to Kiriko mode)
+Kasumi - Switch - Komi     (activates Komi; Kiriko - Switch - Komi also works)
+Komi - Switch - Kiriko     (returns to Kiriko mode)
 Karen - Switch - Komi     (Karen → Komi)
 Komi - Switch - Karen     (Komi → Karen)
 ```
@@ -29,12 +29,14 @@ Komi - Switch - Karen     (Komi → Karen)
 Change response language:
 
 ```text
-Jubei - language - ja    (Japanese)
-Jubei - language - es    (Spanish)
-Jubei - language - de    (German)
-Jubei - language - ru    (Russian)
-Jubei - language - en    (English, default)
+Aisha - ja    (Japanese)
+Aisha - es    (Spanish)
+Aisha - de    (German)
+Aisha - ru    (Russian)
+Aisha - en    (English, default)
 ```
+
+For compatibility, `Jubei - transform`, `Jubei - Switch - …`, `Jubei - language - …`, `Karen - Switch - Jubei`, and `Komi - Switch - Jubei` still work in the code, but the commands above are the current names.
 
 **Open apps and links** – type:
 
@@ -82,13 +84,13 @@ Grello - Cinnamon    (opens the Cinnamon themes website)
 - **Two main modes (Kasumi / Kiriko)** plus **Karen** and **Komi**
   - Default: **Kasumi** – serious mentor, step-by-step explanations. Any-topic Q&A is allowed while keeping the calm tone.
   - Alternate: **Kiriko** – more casual and chatty; any-topic Q&A with a cheerful tone.
-  - Switch with: `Jubei - transform`.
-  - **Karen** – brainy, polite, technical, punctual, shy, diligent. Switch with: `Jubei - Switch - Karen`, `Karen - Switch - Jubei`, or `Karen - Switch - Komi`.
-  - **Komi** – outgoing, laid-back, fun-loving. Switch with: `Jubei - Switch - Komi`, `Komi - Switch - Jubei`, or `Komi - Switch - Karen`.
+  - Switch with: `Kiriko - transform`.
+  - **Karen** – brainy, polite, technical, punctual, shy, diligent. Switch with: `Kasumi - Switch - Karen` or `Kiriko - Switch - Karen`, `Karen - Switch - Kiriko`, or `Karen - Switch - Komi`.
+  - **Komi** – outgoing, laid-back, fun-loving. Switch with: `Kasumi - Switch - Komi` or `Kiriko - Switch - Komi`, `Komi - Switch - Kiriko`, or `Komi - Switch - Karen`.
 
 - **Multi-language responses**
   - Japanese (ja), Spanish (es), German (de), Russian (ru), or English (en).
-  - Use: `Jubei - language - XX` where XX is the language abbreviation.
+  - Use: `Aisha - ja`, `Aisha - es`, `Aisha - de`, `Aisha - ru`, or `Aisha - en`.
 
 - **Open Krita / VLC / Oneko / GIMP / Ani-cli / Hollywood / Manthey / 99 Luftballons**
   - See the command list above. Manthey opens [Manthey Shop](https://www.manthey-shop.com/en/); 99 Luftballons opens the configured YouTube link.
@@ -198,7 +200,7 @@ On first run:
   - The app will ask you to type the key.
   - Only users (or apps) that know this key can use the assistant.
 
-You will see a welcome message with the current personality (default **Kasumi**), instructions for `Jubei - transform`, and `exit` / `quit` to leave.
+You will see a welcome message with the current personality (default **Kasumi**), instructions for `Kiriko - transform`, and `exit` / `quit` to leave.
 
 Examples:
 
@@ -208,7 +210,7 @@ Examples:
 
 ---
 
-## 5. Switching personalities – `Jubei - transform`
+## 5. Switching personalities – `Kiriko - transform`
 
 The main assistant has two modes:
 
@@ -218,37 +220,39 @@ The main assistant has two modes:
 Toggle with:
 
 ```text
-Jubei - transform
+Kiriko - transform
 ```
 
-### Karen – `Jubei - Switch - Karen` / `Karen - Switch - Jubei`
+### Karen – `Kasumi/Kiriko - Switch - Karen` / `Karen - Switch - Kiriko`
 
 **Karen** is inspired by [Miyuki Kobayakawa](https://ultimatepopculture.fandom.com/wiki/Miyuki_Kobayakawa) from *You're Under Arrest*. Calm, thoughtful, methodical, voice of reason; answers on **any topic**.
 
 ```text
-Jubei - Switch - Karen
-Karen - Switch - Jubei
+Kasumi - Switch - Karen
+Kiriko - Switch - Karen
+Karen - Switch - Kiriko
 ```
 
-> When Karen or Komi is active, `Jubei - transform` does nothing until you return with `Karen - Switch - Jubei` or `Komi - Switch - Jubei`.
+> When Karen or Komi is active, `Kiriko - transform` does nothing until you return with `Karen - Switch - Kiriko` or `Komi - Switch - Kiriko`.
 
-### Komi – `Jubei - Switch - Komi` / `Komi - Switch - Jubei`
+### Komi – `Kasumi/Kiriko - Switch - Komi` / `Komi - Switch - Kiriko`
 
 **Komi** is inspired by [Natsumi Tsujimoto](https://ultimatepopculture.fandom.com/wiki/Natsumi_Tsujimoto) from *You're Under Arrest*. Outgoing, laid-back, fun-loving; answers on **any topic**.
 
 ```text
-Jubei - Switch - Komi
-Komi - Switch - Jubei
+Kasumi - Switch - Komi
+Kiriko - Switch - Komi
+Komi - Switch - Kiriko
 ```
 
-### Changing language – `Jubei - language - XX`
+### Changing language – `Aisha - XX`
 
 ```text
-Jubei - language - ja    (Japanese)
-Jubei - language - es    (Spanish)
-Jubei - language - de    (German)
-Jubei - language - ru    (Russian)
-Jubei - language - en    (English, default)
+Aisha - ja    (Japanese)
+Aisha - es    (Spanish)
+Aisha - de    (German)
+Aisha - ru    (Russian)
+Aisha - en    (English, default)
 ```
 
 *(Requires an LLM for full effect; offline mode replies stay simpler.)*
@@ -325,7 +329,7 @@ If `JUBIE_API_KEY` is set, send it as:
 
 - **`message`** (required): user text.
 - **`personality`** (optional): `"ninja"`, `"schoolgirl"`, `"katherine"` or **`"karen"`**, or `"komi"`.
-- **`previous_personality`**: for stateless `Jubei - transform` handling.
+- **`previous_personality`**: for stateless `Kiriko - transform` handling (legacy: `Jubei - transform`).
 - **`language`**: `en`, `ja`, `es`, `de`, `ru`.
 
 Example:
@@ -342,16 +346,16 @@ After a transform, JSON may include `"personality": "Kasumi"` or `"Kiriko"` and 
 Character switch examples:
 
 ```bash
--d '{"message": "Jubei - Switch - Karen"}'
--d '{"message": "Karen - Switch - Jubei"}'
--d '{"message": "Jubei - Switch - Komi"}'
--d '{"message": "Komi - Switch - Jubei"}'
+-d '{"message": "Kasumi - Switch - Karen"}'
+-d '{"message": "Karen - Switch - Kiriko"}'
+-d '{"message": "Kiriko - Switch - Komi"}'
+-d '{"message": "Komi - Switch - Kiriko"}'
 ```
 
 Language change:
 
 ```bash
--d '{"message": "Jubei - language - ja"}'
+-d '{"message": "Aisha - ja"}'
 ```
 
 ---
@@ -364,11 +368,12 @@ python jubie_cli.py
 ```
 
 ```text
-Jubei - transform              (toggle Kasumi / Kiriko)
-Jubei - Switch - Karen         (switch to Karen)
-Karen - Switch - Jubei         (back to Kiriko)
-Jubei - Switch - Komi          (switch to Komi)
-Komi - Switch - Jubei          (back to Kiriko)
+Kiriko - transform             (toggle Kasumi / Kiriko)
+Kasumi - Switch - Karen        (switch to Karen; Kiriko - Switch - Karen also works)
+Karen - Switch - Kiriko        (back to Kiriko)
+Kasumi - Switch - Komi         (switch to Komi; Kiriko - Switch - Komi also works)
+Komi - Switch - Kiriko         (back to Kiriko)
+Aisha - ja                     (language; same pattern for es, de, ru, en)
 Open - Manthey
 Open - 99 Luftballons
 Grello - Slice

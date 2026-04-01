@@ -94,8 +94,12 @@ def chat() -> Any:
     if not message:
         return jsonify({"error": "message is required"}), 400
 
-    # Character switch: Jubei - Switch - Karen
-    if message.lower() == "jubei - switch - karen":
+    # Character switch: Kasumi/Kiriko - Switch - Karen (legacy: Jubei - Switch - Karen)
+    if message.lower() in (
+        "kasumi - switch - karen",
+        "kiriko - switch - karen",
+        "jubei - switch - karen",
+    ):
         return jsonify(
             {
                 "character_switch": True,
@@ -108,8 +112,8 @@ def chat() -> Any:
             }
         )
 
-    # Character switch: Karen - Switch - Jubei
-    if message.lower() == "karen - switch - jubei":
+    # Character switch: Karen - Switch - Kiriko (legacy: Karen - Switch - Jubei)
+    if message.lower() in ("karen - switch - kiriko", "karen - switch - jubei"):
         return jsonify(
             {
                 "character_switch": True,
@@ -122,8 +126,12 @@ def chat() -> Any:
             }
         )
 
-    # Character switch: Jubei - Switch - Komi
-    if message.lower() == "jubei - switch - komi":
+    # Character switch: Kasumi/Kiriko - Switch - Komi (legacy: Jubei - Switch - Komi)
+    if message.lower() in (
+        "kasumi - switch - komi",
+        "kiriko - switch - komi",
+        "jubei - switch - komi",
+    ):
         return jsonify(
             {
                 "character_switch": True,
@@ -136,8 +144,8 @@ def chat() -> Any:
             }
         )
 
-    # Character switch: Komi - Switch - Jubei
-    if message.lower() == "komi - switch - jubei":
+    # Character switch: Komi - Switch - Kiriko (legacy: Komi - Switch - Jubei)
+    if message.lower() in ("komi - switch - kiriko", "komi - switch - jubei"):
         return jsonify(
             {
                 "character_switch": True,
@@ -266,13 +274,13 @@ def chat() -> Any:
         return jsonify({"open_99_luftballons": True, "reply": reply_text})
 
     # Support a stateless "transform" behaviour for API clients.
-    if message.lower() == "jubei - transform":
+    if message.lower().strip() in ("kiriko - transform", "jubei - transform"):
         base_label = previous_personality_label or personality_label
         if base_label == "katherine":
             return jsonify(
                 {
                     "reply": (
-                        "Use 'Karen - Switch - Jubei' first to return to Jubei-Chan."
+                        "Use 'Karen - Switch - Kiriko' first to return to Jubei-Chan."
                     ),
                     "mode": "katherine",
                 }
@@ -281,7 +289,7 @@ def chat() -> Any:
             return jsonify(
                 {
                     "reply": (
-                        "Use 'Komi - Switch - Jubei' first to return to Jubei-Chan."
+                        "Use 'Komi - Switch - Kiriko' first to return to Jubei-Chan."
                     ),
                     "mode": "komi",
                 }
@@ -301,10 +309,14 @@ def chat() -> Any:
             }
         )
 
-    # Support "Jubei - language - XX" to change response language.
-    lang_prefix = "jubei - language - "
-    if message.lower().startswith(lang_prefix):
-        abbrev = message[len(lang_prefix) :].strip().lower()
+    # Support "Aisha - XX" or legacy "Jubei - language - XX" to change response language.
+    low_msg = message.lower().strip()
+    abbrev = None
+    if low_msg.startswith("aisha - "):
+        abbrev = low_msg[len("aisha - ") :].strip()
+    elif low_msg.startswith("jubei - language - "):
+        abbrev = low_msg[len("jubei - language - ") :].strip()
+    if abbrev is not None:
         if abbrev in SUPPORTED_LANGUAGES:
             new_lang = abbrev
             lang_name = SUPPORTED_LANGUAGES[abbrev]

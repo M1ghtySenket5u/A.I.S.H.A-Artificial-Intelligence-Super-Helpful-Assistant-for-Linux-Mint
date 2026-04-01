@@ -11,7 +11,7 @@ import urllib.error
 
 API_URL_DEFAULT = "http://127.0.0.1:8000"
 
-# Supported languages for Jubei - language - XX
+# Supported languages (set via Aisha - XX, e.g. Aisha - ja)
 SUPPORTED_LANGUAGES = {
     "en": "English",
     "ja": "Japanese",
@@ -56,9 +56,10 @@ class JubeiDesktopApp:
         self._print_system_message(
             "Welcome to Jubei-Chan's desktop chat.\n"
             "- Make sure the HTTP server is running: `python jubie_api.py`.\n"
-            "- Current mode: Kasumi. Type 'Jubei - transform' to switch personalities.\n"
-            "- Type 'Jubei - Switch - Karen' or 'Jubei - Switch - Komi' for other characters; "
-            "'Karen - Switch - Jubei', 'Komi - Switch - Jubei', "
+            "- Current mode: Kasumi. Type 'Kiriko - transform' to switch personalities.\n"
+            "- Type 'Kasumi - Switch - Karen' or 'Kiriko - Switch - Karen' or "
+            "'Kasumi - Switch - Komi' or 'Kiriko - Switch - Komi' for other characters; "
+            "'Karen - Switch - Kiriko', 'Komi - Switch - Kiriko', "
             "'Karen - Switch - Komi', or 'Komi - Switch - Karen' to switch.\n"
             "\n[Opens]\n"
             "- Type 'Open - Krita' to open Krita.\n"
@@ -162,7 +163,7 @@ class JubeiDesktopApp:
         send_btn = tk.Button(bottom, text="Send", command=self._on_send)
         send_btn.pack(side=tk.LEFT, padx=(4, 0))
 
-        transform_btn = tk.Button(bottom, text="Jubei - transform", command=self._on_transform)
+        transform_btn = tk.Button(bottom, text="Kiriko - transform", command=self._on_transform)
         transform_btn.pack(side=tk.LEFT, padx=(4, 0))
 
         switch_btn = tk.Button(bottom, text="Switch character", command=self._on_switch_character)
@@ -217,21 +218,23 @@ class JubeiDesktopApp:
 
     def _on_transform(self) -> None:
         # Just send the special transform message with previous personality.
-        self._append_text("[You] ", "Jubei - transform")
+        self._append_text("[You] ", "Kiriko - transform")
         threading.Thread(
             target=self._send_transform,
-            args=("Jubei - transform",),
+            args=("Kiriko - transform",),
             daemon=True,
         ).start()
 
     def _on_switch_character(self) -> None:
-        """Cycle character: Jubei -> Karen -> Komi -> Jubei."""
+        """Cycle character: Kasumi/Kiriko -> Karen -> Komi -> Kiriko."""
         if self.mode == "katherine":
             cmd = "Karen - Switch - Komi"
         elif self.mode == "komi":
-            cmd = "Komi - Switch - Jubei"
+            cmd = "Komi - Switch - Kiriko"
+        elif self.mode == "schoolgirl":
+            cmd = "Kiriko - Switch - Karen"
         else:
-            cmd = "Jubei - Switch - Karen"
+            cmd = "Kasumi - Switch - Karen"
         self._append_text("[You] ", cmd)
         threading.Thread(target=self._send_message, args=(cmd,), daemon=True).start()
 
@@ -239,7 +242,7 @@ class JubeiDesktopApp:
         self.language = abbrev
         self._update_lang_label()
         # Optionally send the language command to the API for consistency
-        self._append_text("[You] ", f"Jubei - language - {abbrev}")
+        self._append_text("[You] ", f"Aisha - {abbrev}")
         threading.Thread(
             target=self._send_language_change,
             args=(abbrev,),
@@ -251,7 +254,7 @@ class JubeiDesktopApp:
 
     def _send_language_change(self, abbrev: str) -> None:
         payload = {
-            "message": f"Jubei - language - {abbrev}",
+            "message": f"Aisha - {abbrev}",
         }
         resp = self._post_json("/chat", payload)
         if not resp:
@@ -304,14 +307,14 @@ class JubeiDesktopApp:
         resp = self._post_json("/chat", payload)
         if not resp:
             return
-        # Handle character switch (Jubei - Switch - Karen / Karen - Switch - Jubei)
+        # Handle character switch (Kasumi/Kiriko - Switch - * / Karen|Komi - Switch - Kiriko)
         if resp.get("character_switch"):
             self.mode = resp.get("mode", self.mode)
             self._update_mode_label()
             self._append_text(self._sender_label(), resp.get("reply", ""))
             self._show_avatar_state("explaining")
             return
-        # Handle language change (user typed "Jubei - language - XX")
+        # Handle language change (user typed "Aisha - XX")
         if resp.get("language_change"):
             self.language = resp.get("language", self.language)
             self.language_var.set(self.language)

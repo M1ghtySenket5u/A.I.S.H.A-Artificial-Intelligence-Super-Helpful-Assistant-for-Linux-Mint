@@ -828,8 +828,9 @@ def build_system_prompt(personality: Personality, language: str = "en") -> str:
           feel with Linux concepts.
 
         Personality switching:
-        - The user may type 'Jubei - transform' or 'Jubei - Switch - Karen' or
-          'Karen - Switch - Jubei' or 'Jubei - Switch - Komi' or 'Komi - Switch - Jubei'.
+        - The user may type 'Kiriko - transform' or 'Kasumi - Switch - Karen' or
+          'Kiriko - Switch - Karen' or 'Kasumi - Switch - Komi' or 'Kiriko - Switch - Komi' or
+          'Karen - Switch - Kiriko' or 'Komi - Switch - Kiriko'.
           These are handled by the outer program; you DO NOT need to react specially to them.
 
         Answer format:
@@ -988,9 +989,10 @@ def main():
 
     console.print(
         f"Current personality: [bold green]{current.name}[/bold green]\n"
-        "Type [bold]Jubei - transform[/bold] to switch between Ninja and Highschool Girl Mode.\n"
-        "Type [bold]Jubei - Switch - Karen[/bold] or [bold]Jubei - Switch - Komi[/bold] for other characters. "
-        "Type [bold]Karen - Switch - Jubei[/bold], [bold]Komi - Switch - Jubei[/bold], "
+        "Type [bold]Kiriko - transform[/bold] to switch between Kasumi and Kiriko.\n"
+        "Type [bold]Kasumi - Switch - Karen[/bold] or [bold]Kiriko - Switch - Karen[/bold] or "
+        "[bold]Kasumi - Switch - Komi[/bold] or [bold]Kiriko - Switch - Komi[/bold] for other characters. "
+        "Type [bold]Karen - Switch - Kiriko[/bold], [bold]Komi - Switch - Kiriko[/bold], "
         "[bold]Karen - Switch - Komi[/bold], or [bold]Komi - Switch - Karen[/bold] to switch.\n"
         "Type [bold]Open - Krita[/bold] to open Krita.\n"
         "Type [bold]Open - VLC[/bold] to open VLC (installs if missing).\n"
@@ -1001,8 +1003,8 @@ def main():
         "Type [bold]Open - Hollywood[/bold] to open Hollywood in a new terminal, and [bold]Slice - Hollywood[/bold] to stop it.\n"
         "Type [bold]Open - Manthey[/bold] to open the Manthey website.\n"
         "Type [bold]Open - 99 Luftballons[/bold] to open the 99 Luftballons song.\n"
-        "Type [bold]Jubei - language - XX[/bold] to change language "
-        "(ja=Japanese, es=Spanish, de=German, ru=Russian, en=English).\n"
+        "Type [bold]Aisha - ja[/bold] / [bold]Aisha - es[/bold] / [bold]Aisha - de[/bold] / "
+        "[bold]Aisha - ru[/bold] / [bold]Aisha - en[/bold] to change language.\n"
         "Easter eggs (Grello): [bold]Grello - Tempel[/bold], [bold]Grello - Tux[/bold], "
         "[bold]Grello - Young[/bold], [bold]Grello - Kino[/bold], [bold]Grello - Slice[/bold] (stop music).\n"
         "Easter egg: [bold]Grello - Creator[/bold] to learn about the creator.\n"
@@ -1025,8 +1027,12 @@ def main():
             console.print("[bold]Goodbye.[/bold]")
             break
 
-        # Switch: Jubei - Switch - Karen
-        if cleaned.lower() == "jubei - switch - karen":
+        # Switch: Kasumi/Kiriko - Switch - Karen (legacy: Jubei - Switch - Karen)
+        if cleaned.lower() in (
+            "kasumi - switch - karen",
+            "kiriko - switch - karen",
+            "jubei - switch - karen",
+        ):
             current = KATHERINE_PERSONALITY
             console.print(
                 "\n[bold magenta]* Character switch *[/bold magenta]\n"
@@ -1034,8 +1040,8 @@ def main():
             )
             continue
 
-        # Switch: Karen - Switch - Jubei
-        if cleaned.lower() == "karen - switch - jubei":
+        # Switch: Karen - Switch - Kiriko (legacy: Karen - Switch - Jubei)
+        if cleaned.lower() in ("karen - switch - kiriko", "karen - switch - jubei"):
             current = SCHOOLGIRL_PERSONALITY  # Default to Highschool Girl when returning
             console.print(
                 "\n[bold magenta]* Character switch *[/bold magenta]\n"
@@ -1043,8 +1049,12 @@ def main():
             )
             continue
 
-        # Switch: Jubei - Switch - Komi
-        if cleaned.lower() == "jubei - switch - komi":
+        # Switch: Kasumi/Kiriko - Switch - Komi (legacy: Jubei - Switch - Komi)
+        if cleaned.lower() in (
+            "kasumi - switch - komi",
+            "kiriko - switch - komi",
+            "jubei - switch - komi",
+        ):
             current = KOMI_PERSONALITY
             console.print(
                 "\n[bold magenta]* Character switch *[/bold magenta]\n"
@@ -1052,8 +1062,8 @@ def main():
             )
             continue
 
-        # Switch: Komi - Switch - Jubei
-        if cleaned.lower() == "komi - switch - jubei":
+        # Switch: Komi - Switch - Kiriko (legacy: Komi - Switch - Jubei)
+        if cleaned.lower() in ("komi - switch - kiriko", "komi - switch - jubei"):
             current = SCHOOLGIRL_PERSONALITY
             console.print(
                 "\n[bold magenta]* Character switch *[/bold magenta]\n"
@@ -1178,16 +1188,16 @@ def main():
                 console.print("\n[bold red]Could not open 99 Luftballons link.[/bold red]\n")
             continue
 
-        if cleaned.lower() == "jubei - transform":
-            # Only toggle when in Jubei mode (ninja or schoolgirl), not Katherine or Komi
+        if cleaned.lower() in ("kiriko - transform", "jubei - transform"):
+            # Only toggle when in Kasumi/Kiriko mode, not Karen or Komi
             if current is KATHERINE_PERSONALITY:
                 console.print(
-                    "[bold yellow]Use 'Karen - Switch - Jubei' first to return to Jubei-Chan.[/bold yellow]"
+                    "[bold yellow]Use 'Karen - Switch - Kiriko' first to return to Jubei-Chan.[/bold yellow]"
                 )
                 continue
             if current is KOMI_PERSONALITY:
                 console.print(
-                    "[bold yellow]Use 'Komi - Switch - Jubei' first to return to Jubei-Chan.[/bold yellow]"
+                    "[bold yellow]Use 'Komi - Switch - Kiriko' first to return to Jubei-Chan.[/bold yellow]"
                 )
                 continue
             current = (
@@ -1201,10 +1211,14 @@ def main():
             )
             continue
 
-        # Parse "Jubei - language - XX" (e.g. Jubei - language - ja)
-        lang_prefix = "jubei - language - "
-        if cleaned.lower().startswith(lang_prefix):
-            abbrev = cleaned[len(lang_prefix) :].strip().lower()
+        # Parse "Aisha - XX" (e.g. Aisha - ja) or legacy "Jubei - language - XX"
+        low_clean = cleaned.lower()
+        abbrev = None
+        if low_clean.startswith("aisha - "):
+            abbrev = low_clean[len("aisha - ") :].strip()
+        elif low_clean.startswith("jubei - language - "):
+            abbrev = low_clean[len("jubei - language - ") :].strip()
+        if abbrev is not None:
             if abbrev in SUPPORTED_LANGUAGES:
                 current_language = abbrev
                 lang_name = SUPPORTED_LANGUAGES[abbrev]
