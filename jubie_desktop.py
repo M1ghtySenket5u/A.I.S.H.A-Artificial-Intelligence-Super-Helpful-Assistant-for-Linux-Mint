@@ -30,7 +30,7 @@ class JubeiDesktopApp:
         sakura_bg = "#ffe4f2"
         self.root.configure(bg=sakura_bg)
 
-        # Current personality mode: "ninja" or "schoolgirl"
+        # Current API mode: ninja, schoolgirl, katherine, komi, or erika
         self.mode = "ninja"
         # Current response language: en, ja, es, de, ru
         self.language = "en"
@@ -182,7 +182,7 @@ class JubeiDesktopApp:
         )
         lang_menu.pack(side=tk.LEFT, padx=(4, 0))
 
-        self.mode_label = tk.Label(bottom, text="Mode: ninja", bg=sakura_bg)  # ninja, schoolgirl, or katherine
+        self.mode_label = tk.Label(bottom, text="Mode: ninja", bg=sakura_bg)  # ninja, schoolgirl, katherine, komi, erika
         self.mode_label.pack(side=tk.LEFT, padx=(8, 0))
         self.lang_label = tk.Label(bottom, text="Lang: en", bg=sakura_bg)
         self.lang_label.pack(side=tk.LEFT, padx=(8, 0))
@@ -320,7 +320,7 @@ class JubeiDesktopApp:
         resp = self._post_json("/chat", payload)
         if not resp:
             return
-        # Handle character switch (Kasumi/Kiriko - Switch - * / Karen|Komi - Switch - Kiriko)
+        # Handle character switch (Kasumi/Kiriko - Switch - * / Karen|Komi|Erika - Switch - …)
         if resp.get("character_switch"):
             self.mode = resp.get("mode", self.mode)
             self._update_mode_label()
@@ -342,7 +342,9 @@ class JubeiDesktopApp:
     def _send_transform(self, message: str) -> None:
         payload = {
             "message": message,
+            "personality": self.mode,
             "previous_personality": self.mode,
+            "language": self.language,
         }
         resp = self._post_json("/chat", payload)
         if not resp:
@@ -373,7 +375,9 @@ class JubeiDesktopApp:
     def _on_close(self) -> None:
         """Show goodbye avatar, then close after a short delay."""
         self._show_avatar_state("goodbye")
-        self._print_system_message("Thanks for chatting with Kasumi & Kiriko. Closing in 10 seconds...")
+        self._print_system_message(
+            "Thanks for chatting with A.I.S.H.A. Closing in 10 seconds..."
+        )
         self.root.after(10000, self.root.destroy)
 
 

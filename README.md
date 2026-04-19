@@ -2,12 +2,12 @@
 
 **A.I.S.H.A** is a friendly terminal companion for **Linux Mint beginners**. This repository ships the assistant as Python modules (`jubie_cli.py`, `jubie_api.py`, `jubie_desktop.py`); the product name is **A.I.S.H.A** (Artificial Intelligence Super Helpful Assistant).
 
-The assistant has **two core personalities** for the main character (inspired by a ninja / high-school archetype), plus **Karen** and **Komi** as alternate characters.
+The assistant has **two core personalities** for the main character (inspired by a ninja / high-school archetype), plus **Karen**, **Komi**, and **Erika** as alternate characters.
 
-- **Kasumi** (default) – calm, focused mentor that explains Linux clearly. You can ask **any question** here too—general knowledge, life advice, or casual chat—while keeping the calm ninja tone.
-- **Kiriko** – casual, energetic, and playful but still accurate. In this mode, **you can ask any question**—not just Linux—including general topics, life advice, hobbies, school, or casual chat.
+- **Kasumi** (default) – calm, focused mentor that explains Linux clearly. You can ask **any question** here too—general knowledge, life advice, or casual chat—while keeping the calm ninja tone. With a connected LLM, Kasumi may use occasional **romanized Japanese** and light **anime / game / movie**-style metaphors (original phrasing, not quoted scripts).
+- **Kiriko** – casual, energetic, and playful but still accurate. In this mode, **you can ask any question**—not just Linux—including general topics, life advice, hobbies, school, or casual chat. With a connected LLM, Kiriko may use **romanized Japanese** and playful pop-culture flavor the same way.
 
-You can also switch to **Karen** or **Komi**. **Karen** is inspired by [Miyuki Kobayakawa](https://ultimatepopculture.fandom.com/wiki/Miyuki_Kobayakawa) (You're Under Arrest): the brainy, polite, technical genius—punctual, shy, diligent, voice of reason. **Komi** is inspired by [Natsumi Tsujimoto](https://ultimatepopculture.fandom.com/wiki/Natsumi_Tsujimoto) (You're Under Arrest): outgoing, laid-back, fun-loving, and dependable when it matters. Both can answer questions on any topic with full freedom.
+You can also switch to **Karen**, **Komi**, or **Erika**. **Karen** is inspired by [Miyuki Kobayakawa](https://ultimatepopculture.fandom.com/wiki/Miyuki_Kobayakawa) (You're Under Arrest): the brainy, polite, technical genius—punctual, shy, diligent, voice of reason. **Komi** is inspired by [Natsumi Tsujimoto](https://ultimatepopculture.fandom.com/wiki/Natsumi_Tsujimoto) (You're Under Arrest): outgoing, laid-back, fun-loving, and dependable when it matters. **Erika** is a warm, German-flavored healer-style persona who may use medical metaphors and light humor. All alternates can answer questions on **any topic** with full freedom.
 
 Switch between Kasumi and Kiriko:
 
@@ -15,15 +15,21 @@ Switch between Kasumi and Kiriko:
 Kiriko - transform
 ```
 
-Switch to Karen or Komi, or back to the main assistant (returns in **Kiriko** mode). From Kasumi or Kiriko you can use **either** `Kasumi - Switch - …` or `Kiriko - Switch - …`:
+Switch to Karen, Komi, or Erika, or back to the main assistant (returns in **Kiriko** mode when using `… - Switch - Kiriko`). From Kasumi or Kiriko you can use **either** `Kasumi - Switch - …` or `Kiriko - Switch - …`:
 
 ```text
 Kasumi - Switch - Karen    (activates Karen; Kiriko - Switch - Karen also works)
 Karen - Switch - Kiriko    (returns to Kiriko mode)
 Kasumi - Switch - Komi     (activates Komi; Kiriko - Switch - Komi also works)
 Komi - Switch - Kiriko     (returns to Kiriko mode)
-Karen - Switch - Komi     (Karen → Komi)
-Komi - Switch - Karen     (Komi → Karen)
+Karen - Switch - Komi      (Karen → Komi)
+Komi - Switch - Karen      (Komi → Karen)
+Kasumi - Switch - Erika    (activates Erika; Kiriko - Switch - Erika also works)
+Erika - Switch - Kiriko    (returns to Kiriko mode)
+Karen - Switch - Erika     (Karen → Erika)
+Erika - Switch - Karen     (Erika → Karen)
+Komi - Switch - Erika      (Komi → Erika)
+Erika - Switch - Komi      (Erika → Komi)
 ```
 
 Change response language:
@@ -36,7 +42,7 @@ Aisha - ru    (Russian)
 Aisha - en    (English, default)
 ```
 
-For compatibility, `Jubei - transform`, `Jubei - Switch - …`, `Jubei - language - …`, `Karen - Switch - Jubei`, and `Komi - Switch - Jubei` still work in the code, but the commands above are the current names.
+For compatibility, `Jubei - transform`, `Jubei - Switch - …`, `Jubei - language - …`, `Karen - Switch - Jubei`, `Komi - Switch - Jubei`, and `Erika - Switch - Jubei` / `Erika - Switch - Kasumi` still work in the code, but the commands above are the current names.
 
 **Open apps and links** – type:
 
@@ -81,12 +87,13 @@ Grello - Cinnamon    (opens the Cinnamon themes website)
   - Breaks down commands you paste into the chat.
   - Points out **dangerous commands** and suggests safer alternatives.
 
-- **Two main modes (Kasumi / Kiriko)** plus **Karen** and **Komi**
-  - Default: **Kasumi** – serious mentor, step-by-step explanations. Any-topic Q&A is allowed while keeping the calm tone.
-  - Alternate: **Kiriko** – more casual and chatty; any-topic Q&A with a cheerful tone.
+- **Two main modes (Kasumi / Kiriko)** plus **Karen**, **Komi**, and **Erika**
+  - Default: **Kasumi** – serious mentor, step-by-step explanations. Any-topic Q&A is allowed while keeping the calm tone. (LLM: occasional Japanese + light pop-culture metaphors.)
+  - Alternate: **Kiriko** – more casual and chatty; any-topic Q&A with a cheerful tone. (LLM: occasional Japanese + playful references.)
   - Switch with: `Kiriko - transform`.
-  - **Karen** – brainy, polite, technical, punctual, shy, diligent. Switch with: `Kasumi - Switch - Karen` or `Kiriko - Switch - Karen`, `Karen - Switch - Kiriko`, or `Karen - Switch - Komi`.
-  - **Komi** – outgoing, laid-back, fun-loving. Switch with: `Kasumi - Switch - Komi` or `Kiriko - Switch - Komi`, `Komi - Switch - Kiriko`, or `Komi - Switch - Karen`.
+  - **Karen** – brainy, polite, technical, punctual, shy, diligent. Switch with: `Kasumi - Switch - Karen` or `Kiriko - Switch - Karen`, `Karen - Switch - Kiriko`, `Karen - Switch - Komi`, or `Karen - Switch - Erika`.
+  - **Komi** – outgoing, laid-back, fun-loving. Switch with: `Kasumi - Switch - Komi` or `Kiriko - Switch - Komi`, `Komi - Switch - Kiriko`, `Komi - Switch - Karen`, or `Komi - Switch - Erika`.
+  - **Erika** – warm, reassuring, German-flavored; medical wit and metaphors. Switch with: `Kasumi - Switch - Erika` or `Kiriko - Switch - Erika`, `Erika - Switch - Kiriko`, `Erika - Switch - Karen`, or `Erika - Switch - Komi`.
 
 - **Multi-language responses**
   - Japanese (ja), Spanish (es), German (de), Russian (ru), or English (en).
@@ -214,8 +221,8 @@ Examples:
 
 The main assistant has two modes:
 
-- **Kasumi (default)** – calm, teacher-like, step-by-step mentoring; occasional ninja-style metaphors; any-topic Q&A in a disciplined tone.
-- **Kiriko** – casual, energetic, more emotional language; still technically correct.
+- **Kasumi (default)** – calm, teacher-like, step-by-step mentoring; occasional ninja-style metaphors; any-topic Q&A in a disciplined tone. With an LLM, short **Japanese phrases** and light **anime / game / movie**-style comparisons may appear (tropes only, not quoted dialogue).
+- **Kiriko** – casual, energetic, more emotional language; still technically correct. With an LLM, **Japanese phrases** and playful pop-culture flavor similarly.
 
 Toggle with:
 
@@ -231,9 +238,11 @@ Kiriko - transform
 Kasumi - Switch - Karen
 Kiriko - Switch - Karen
 Karen - Switch - Kiriko
+Karen - Switch - Komi
+Karen - Switch - Erika
 ```
 
-> When Karen or Komi is active, `Kiriko - transform` does nothing until you return with `Karen - Switch - Kiriko` or `Komi - Switch - Kiriko`.
+> When Karen, Komi, or Erika is active, `Kiriko - transform` does nothing until you return with `Karen - Switch - Kiriko`, `Komi - Switch - Kiriko`, or `Erika - Switch - Kiriko`.
 
 ### Komi – `Kasumi/Kiriko - Switch - Komi` / `Komi - Switch - Kiriko`
 
@@ -243,6 +252,20 @@ Karen - Switch - Kiriko
 Kasumi - Switch - Komi
 Kiriko - Switch - Komi
 Komi - Switch - Kiriko
+Komi - Switch - Karen
+Komi - Switch - Erika
+```
+
+### Erika – `Kasumi/Kiriko - Switch - Erika` / `Erika - Switch - Kiriko`
+
+**Erika** is a compassionate healer-style persona (German cultural flavor, medical wit—**not** real medical advice). Answers on **any topic**.
+
+```text
+Kasumi - Switch - Erika
+Kiriko - Switch - Erika
+Erika - Switch - Kiriko
+Erika - Switch - Karen
+Erika - Switch - Komi
 ```
 
 ### Changing language – `Aisha - XX`
@@ -328,7 +351,7 @@ If `JUBIE_API_KEY` is set, send it as:
 ### `POST /chat`
 
 - **`message`** (required): user text.
-- **`personality`** (optional): `"ninja"`, `"schoolgirl"`, `"katherine"` or **`"karen"`**, or `"komi"`.
+- **`personality`** (optional): `"ninja"`, `"schoolgirl"`, `"katherine"` or **`"karen"`**, `"komi"`, or **`"erika"`**.
 - **`previous_personality`**: for stateless `Kiriko - transform` handling (legacy: `Jubei - transform`).
 - **`language`**: `en`, `ja`, `es`, `de`, `ru`.
 
@@ -350,6 +373,10 @@ Character switch examples:
 -d '{"message": "Karen - Switch - Kiriko"}'
 -d '{"message": "Kiriko - Switch - Komi"}'
 -d '{"message": "Komi - Switch - Kiriko"}'
+-d '{"message": "Kasumi - Switch - Erika"}'
+-d '{"message": "Erika - Switch - Kiriko"}'
+-d '{"message": "Karen - Switch - Erika"}'
+-d '{"message": "Erika - Switch - Komi"}'
 ```
 
 Language change:
@@ -373,12 +400,18 @@ Kasumi - Switch - Karen        (switch to Karen; Kiriko - Switch - Karen also wo
 Karen - Switch - Kiriko        (back to Kiriko)
 Kasumi - Switch - Komi         (switch to Komi; Kiriko - Switch - Komi also works)
 Komi - Switch - Kiriko         (back to Kiriko)
+Kasumi - Switch - Erika        (switch to Erika; Kiriko - Switch - Erika also works)
+Erika - Switch - Kiriko        (back to Kiriko)
+Karen - Switch - Erika         (Karen → Erika)
+Erika - Switch - Karen         (Erika → Karen)
+Komi - Switch - Erika          (Komi → Erika)
+Erika - Switch - Komi          (Erika → Komi)
 Aisha - ja                     (language; same pattern for es, de, ru, en)
 Open - Manthey
 Open - 99 Luftballons
 Grello - Slice
 ```
 
-Optional: `python jubie_api.py` then `python jubie_desktop.py` (set `JUBIE_API_URL` / `JUBIE_API_KEY` as needed).
+Optional: `python jubie_api.py` then `python jubie_desktop.py` (set `JUBIE_API_URL` / `JUBIE_API_KEY` as needed). The desktop **Switch character** button cycles **Karen → Komi → Erika → Kiriko → Karen → …** (from Kasumi it sends `Kasumi - Switch - Karen`). Place optional PNG avatars under `assets/` (e.g. `erika_greetings.png`).
 
 Enjoy learning Linux Mint with **A.I.S.H.A**.
