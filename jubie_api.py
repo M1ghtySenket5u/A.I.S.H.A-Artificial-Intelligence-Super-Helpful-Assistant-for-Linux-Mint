@@ -13,6 +13,7 @@ from jubie_cli import (
     SCHOOLGIRL_PERSONALITY,
     KATHERINE_PERSONALITY,
     KOMI_PERSONALITY,
+    ERIKA_PERSONALITY,
     Personality,
     SUPPORTED_LANGUAGES,
     use_llm_reply,
@@ -39,12 +40,14 @@ console = get_console()
 
 
 def _api_speaker_name(personality_label: str) -> str:
-    """User-facing name for API replies (Karen, Komi, Kasumi, Kiriko)."""
+    """User-facing name for API replies (Karen, Komi, Erika, Kasumi, Kiriko)."""
     lab = (personality_label or "ninja").strip().lower()
     if lab in {"katherine", "karen"}:
         return "Karen"
     if lab == "komi":
         return "Komi"
+    if lab == "erika":
+        return "Erika"
     if lab in {"schoolgirl", "highschool", "highschool_girl", "girl"}:
         return "Kiriko"
     return "Kasumi"
@@ -56,6 +59,8 @@ def _select_personality(label: str) -> Personality:
         return KATHERINE_PERSONALITY
     if label in {"komi"}:
         return KOMI_PERSONALITY
+    if label in {"erika"}:
+        return ERIKA_PERSONALITY
     if label in {"schoolgirl", "highschool", "highschool_girl", "girl"}:
         return SCHOOLGIRL_PERSONALITY
     return NINJA_PERSONALITY
@@ -196,6 +201,95 @@ def chat() -> Any:
             }
         )
 
+    # Character switch: Kasumi/Kiriko - Switch - Erika (legacy: Jubei - Switch - Erika)
+    if message.lower() in (
+        "kasumi - switch - erika",
+        "kiriko - switch - erika",
+        "jubei - switch - erika",
+    ):
+        return jsonify(
+            {
+                "character_switch": True,
+                "character": "erika",
+                "mode": "erika",
+                "reply": (
+                    "*Character switch!* Erika is now active. "
+                    "Ask her anything—she's warm, reassuring, and glad to help."
+                ),
+            }
+        )
+
+    # Character switch: Erika - Switch - Kiriko (legacy: Erika - Switch - Jubei / Kasumi)
+    if message.lower() in (
+        "erika - switch - kiriko",
+        "erika - switch - jubei",
+        "erika - switch - kasumi",
+    ):
+        return jsonify(
+            {
+                "character_switch": True,
+                "character": "jubie",
+                "mode": "schoolgirl",
+                "reply": "*Character switch!* Kiriko is back. Ask me anything!",
+            }
+        )
+
+    # Character switch: Karen - Switch - Erika
+    if message.lower() == "karen - switch - erika":
+        return jsonify(
+            {
+                "character_switch": True,
+                "character": "erika",
+                "mode": "erika",
+                "reply": (
+                    "*Character switch!* Erika is now active. "
+                    "Ask her anything—she's warm, reassuring, and glad to help."
+                ),
+            }
+        )
+
+    # Character switch: Erika - Switch - Karen
+    if message.lower() == "erika - switch - karen":
+        return jsonify(
+            {
+                "character_switch": True,
+                "character": "karen",
+                "mode": "katherine",
+                "reply": (
+                    "*Character switch!* Karen is now active. "
+                    "Ask her anything—she's calm, thoughtful, and happy to help."
+                ),
+            }
+        )
+
+    # Character switch: Komi - Switch - Erika
+    if message.lower() == "komi - switch - erika":
+        return jsonify(
+            {
+                "character_switch": True,
+                "character": "erika",
+                "mode": "erika",
+                "reply": (
+                    "*Character switch!* Erika is now active. "
+                    "Ask her anything—she's warm, reassuring, and glad to help."
+                ),
+            }
+        )
+
+    # Character switch: Erika - Switch - Komi
+    if message.lower() == "erika - switch - komi":
+        return jsonify(
+            {
+                "character_switch": True,
+                "character": "komi",
+                "mode": "komi",
+                "reply": (
+                    "*Character switch!* Komi is now active. "
+                    "Ask her anything—she's outgoing, friendly, and happy to help."
+                ),
+            }
+        )
+
     # Open Krita: "Open - Krita" (opens Krita; if not installed, character asks user to install)
     if message.lower() == "open - krita":
         personality = _select_personality(personality_label)
@@ -302,6 +396,15 @@ def chat() -> Any:
                         "Use 'Komi - Switch - Kiriko' first to return to Kasumi or Kiriko."
                     ),
                     "mode": "komi",
+                }
+            )
+        if base_label == "erika":
+            return jsonify(
+                {
+                    "reply": (
+                        "Use 'Erika - Switch - Kiriko' first to return to Kasumi or Kiriko."
+                    ),
+                    "mode": "erika",
                 }
             )
         new_personality = _toggle_personality(base_label)
@@ -444,6 +547,8 @@ def chat() -> Any:
         if personality is KATHERINE_PERSONALITY
         else "komi"
         if personality is KOMI_PERSONALITY
+        else "erika"
+        if personality is ERIKA_PERSONALITY
         else ("schoolgirl" if personality is SCHOOLGIRL_PERSONALITY else "ninja")
     )
     return jsonify(

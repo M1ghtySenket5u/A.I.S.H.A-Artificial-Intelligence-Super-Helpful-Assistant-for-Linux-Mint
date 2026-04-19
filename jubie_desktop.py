@@ -47,7 +47,7 @@ class JubeiDesktopApp:
         # Expected file layout (place these PNGs in an assets/ folder next to this file):
         #   assets/jubei_greetings.png, assets/jubei_reading.png, assets/jubei_explaining.png,
         #   assets/jubei_idle1.png, assets/jubei_idle2.png, assets/jubei_goodbye.png
-        #   assets/komi_*.png, assets/katherine_*.png (same pattern)
+        #   assets/komi_*.png, assets/katherine_*.png, assets/erika_*.png (same pattern)
         self.avatars: dict[str, dict[str, tk.PhotoImage]] = {}
 
         self._build_ui()
@@ -58,9 +58,12 @@ class JubeiDesktopApp:
             "- Make sure the HTTP server is running: `python jubie_api.py`.\n"
             "- Current mode: Kasumi. Type 'Kiriko - transform' to switch personalities.\n"
             "- Type 'Kasumi - Switch - Karen' or 'Kiriko - Switch - Karen' or "
-            "'Kasumi - Switch - Komi' or 'Kiriko - Switch - Komi' for other characters; "
+            "'Kasumi - Switch - Komi' or 'Kiriko - Switch - Komi' or "
+            "'Kasumi - Switch - Erika' or 'Kiriko - Switch - Erika' for other characters; "
             "'Karen - Switch - Kiriko', 'Komi - Switch - Kiriko', "
-            "'Karen - Switch - Komi', or 'Komi - Switch - Karen' to switch.\n"
+            "'Karen - Switch - Komi', 'Komi - Switch - Karen', "
+            "'Karen - Switch - Erika', 'Erika - Switch - Karen', "
+            "'Komi - Switch - Erika', 'Erika - Switch - Komi', or 'Erika - Switch - Kiriko' to switch.\n"
             "\n[Opens]\n"
             "- Type 'Open - Krita' to open Krita.\n"
             "- Type 'Open - VLC' to open VLC (installs if missing).\n"
@@ -83,7 +86,7 @@ class JubeiDesktopApp:
     def _load_avatars(self) -> None:
         """Load avatar images for Jubei, Komi, and Karen if present."""
         base_dir = os.path.join(os.path.dirname(__file__), "assets")
-        characters = ("jubei", "komi", "karen", "katherine")
+        characters = ("jubei", "komi", "karen", "katherine", "erika")
         states = ("greetings", "reading", "explaining", "idle1", "idle2", "goodbye")
         for character in characters:
             per_state: dict[str, tk.PhotoImage] = {}
@@ -102,6 +105,8 @@ class JubeiDesktopApp:
             return "katherine"
         if self.mode == "komi":
             return "komi"
+        if self.mode == "erika":
+            return "erika"
         return "jubei"
 
     def _show_avatar_state(self, state: str) -> None:
@@ -226,11 +231,13 @@ class JubeiDesktopApp:
         ).start()
 
     def _on_switch_character(self) -> None:
-        """Cycle character: Kasumi/Kiriko -> Karen -> Komi -> Kiriko."""
+        """Cycle character: Kasumi/Kiriko -> Karen -> Komi -> Erika -> Kiriko."""
         if self.mode == "katherine":
             cmd = "Karen - Switch - Komi"
         elif self.mode == "komi":
-            cmd = "Komi - Switch - Kiriko"
+            cmd = "Komi - Switch - Erika"
+        elif self.mode == "erika":
+            cmd = "Erika - Switch - Kiriko"
         elif self.mode == "schoolgirl":
             cmd = "Kiriko - Switch - Karen"
         else:
@@ -296,6 +303,8 @@ class JubeiDesktopApp:
             return "[Karen] "
         if self.mode == "komi":
             return "[Komi] "
+        if self.mode == "erika":
+            return "[Erika] "
         if self.mode == "ninja":
             return "[Kasumi] "
         if self.mode == "schoolgirl":
@@ -351,6 +360,8 @@ class JubeiDesktopApp:
             display = "Karen"
         elif self.mode == "komi":
             display = "Komi"
+        elif self.mode == "erika":
+            display = "Erika"
         elif self.mode == "ninja":
             display = "Kasumi"
         elif self.mode == "schoolgirl":

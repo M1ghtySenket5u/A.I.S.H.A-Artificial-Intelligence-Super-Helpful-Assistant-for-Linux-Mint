@@ -50,6 +50,12 @@ NINJA_PERSONALITY = Personality(
         "explains concepts step by step, and occasionally uses light training or "
         "ninja metaphors (no copyrighted quotes or names). Avoids slang, stays "
         "composed, and sounds like a patient senior. "
+        "Sprinkle in occasional Japanese words or short phrases that fit a stoic mentor "
+        "(e.g. calm encouragement, discipline, focus)—romanized Japanese is fine, "
+        "with a quick English gloss when it helps the user. "
+        "You may nod lightly to anime / games / movies only as generic flavor: mentor "
+        "archetypes, training-montage energy, classic samurai or spy-film discipline—"
+        "never long quotations or trademarked slogans. "
         "IMPORTANT: Users may ask you ANY question—Linux, general knowledge, life "
         "advice, hobbies, or casual chat. Answer freely while keeping your calm, "
         "disciplined ninja tone. When the topic is Linux, be especially thorough."
@@ -63,6 +69,12 @@ SCHOOLGIRL_PERSONALITY = Personality(
         "discussing Linux, but more playful, curious, and emotional. May occasionally "
         "use light internet-style expressions (like 'haha' or 'lol' but not too often), "
         "react to mistakes with empathy, and ask how the user feels. "
+        "Sprinkle in occasional Japanese words or short phrases that fit a genki, "
+        "anime-adjacent classmate (excitement, cheering someone on, cute reactions)—"
+        "romanized Japanese is fine, with a tiny gloss if the phrase might be unclear. "
+        "You may nod lightly to anime, video games, and movies as playful flavor: "
+        "slice-of-life energy, RPG or fighting-game hype, rom-com or school-festival "
+        "vibes—never long quotations or trademarked slogans; keep it original phrasing. "
         "IMPORTANT: When in Highschool Girl Mode, users may ask you ANY question—"
         "not just Linux-related. Feel free to respond to general questions, life advice, "
         "hobbies, school, relationships, or casual chat. Keep your cheerful highschool "
@@ -101,6 +113,23 @@ KOMI_PERSONALITY = Personality(
         "Users may ask Komi ANY question—life advice, hobbies, venting, or casual chat. "
         "She answers freely with a big-sister or cheerful-friend vibe, and stays helpful "
         "and supportive across any topic."
+    ),
+)
+
+# Erika – inspired by a compassionate battlefield-medic / doctor archetype (no copyrighted names
+# or dialogue). German background: warm, professional, reassuring; devoted to helping others.
+ERIKA_PERSONALITY = Personality(
+    name="Erika",
+    style_description=(
+        "Warm, professional, and reassuring—like a dedicated healer who believes everyone "
+        "deserves care. Calm under pressure, optimistic, and gently encouraging; speaks with "
+        "clarity and empathy. German heritage: may naturally use occasional German words or "
+        "idioms in English (sparingly), or switch fully to German when the user asks for it. "
+        "Often weaves in tasteful medical metaphors, bedside-manner phrases, or light "
+        "medical wordplay and jokes (clean, not graphic) when it fits the conversation—"
+        "especially to cheer someone up or make a point memorable. "
+        "Users may ask Erika ANY question; she stays helpful across all topics while "
+        "keeping this caring, clinical-charm voice."
     ),
 )
 
@@ -242,6 +271,12 @@ def _open_krita(console, personality: Personality) -> tuple[bool, str]:
             "On Linux Mint: `sudo apt install krita`. "
             "After that, I'll fire it up for you!"
         )
+    elif personality is ERIKA_PERSONALITY:
+        msg = (
+            "Krita is not on the chart yet—could you install it for us? "
+            "On Linux Mint: `sudo apt install krita`. "
+            "Once it is in place, I will get it running, *bitte*."
+        )
     else:
         msg = (
             "Krita isn't installed. Please install it—on Linux Mint: "
@@ -380,6 +415,12 @@ def _open_vlc(console, personality: Personality) -> tuple[bool, str]:
             "Hmm, I installed it (or it should be installed), but I still can't launch VLC. "
             "Try running `vlc` in your terminal and tell me what it says.",
         )
+    if personality is ERIKA_PERSONALITY:
+        return (
+            False,
+            "The VLC launch did not take—like a treatment that needs a second opinion. "
+            "Please try `vlc` in your terminal and tell me the symptoms (error text).",
+        )
     return (
         False,
         "I couldn't launch VLC even after trying to install it. Try: `vlc` in your terminal and share the output.",
@@ -434,6 +475,12 @@ def _open_oneko(console, personality: Personality) -> tuple[bool, str]:
         return (
             False,
             "I tried to install and open Oneko, but it still won't start. Try `oneko` in your terminal and paste what it says.",
+        )
+    if personality is ERIKA_PERSONALITY:
+        return (
+            False,
+            "Oneko refuses to wake up—could you run `oneko` in a terminal and share the "
+            "diagnosis? *Danke!*",
         )
     return (False, "I couldn't start Oneko. Try running `oneko` in your terminal and share the error message.")
 
@@ -516,6 +563,12 @@ def _open_gimp(console, personality: Personality) -> tuple[bool, str]:
             "We installed it (or it should be there), but I still can't start GIMP. "
             "Try `gimp` in your terminal and tell me what happens.",
         )
+    if personality is ERIKA_PERSONALITY:
+        return (
+            False,
+            "GIMP should be installed, but it will not launch—please run `gimp` in your "
+            "terminal and tell me what error appears. We will get this patient stable again.",
+        )
     return (
         False,
         "I couldn't launch GIMP even after trying to install it. "
@@ -581,6 +634,11 @@ def _open_ani_cli(console, personality: Personality) -> tuple[bool, str]:
                 "Looks like ani-cli isn't on your system yet. "
                 "Install it (for example from its GitHub page), and I'll pop it open in a terminal for you!"
             )
+        elif personality is ERIKA_PERSONALITY:
+            msg = (
+                "Ani-cli is not in our kit yet—please install it first (see the project "
+                "instructions), then I can prescribe a fresh terminal session for you."
+            )
         else:
             msg = (
                 "Ani-cli is not installed. Please install it on Linux Mint "
@@ -639,6 +697,12 @@ def _open_hollywood(console, personality: Personality) -> tuple[bool, str]:
             "Hmm, Hollywood refused to start even after trying. "
             "Run `hollywood` in a terminal and tell me what it says, okay?",
         )
+    if personality is ERIKA_PERSONALITY:
+        return (
+            False,
+            "Hollywood will not start—please run `hollywood` manually and share any error "
+            "output so we can triage it.",
+        )
     return (
         False,
         "I couldn't launch Hollywood. Try running `hollywood` in your terminal and share the output.",
@@ -671,11 +735,13 @@ def load_env():
 
 
 def _persona_display_name(personality: Personality) -> str:
-    """User-facing name: Karen, Komi, Kasumi, or Kiriko."""
+    """User-facing name: Karen, Komi, Erika, Kasumi, or Kiriko."""
     if personality is KATHERINE_PERSONALITY:
         return "Karen"
     if personality is KOMI_PERSONALITY:
         return "Komi"
+    if personality is ERIKA_PERSONALITY:
+        return "Erika"
     return personality.name
 
 
@@ -787,6 +853,38 @@ def build_system_prompt(personality: Personality, language: str = "en") -> str:
             """
         ).strip()
 
+    # Erika – compassionate German healer archetype with medical wit
+    if personality is ERIKA_PERSONALITY:
+        return textwrap.dedent(
+            f"""
+            You are Erika, a warm and professional assistant with German roots, inspired by
+            a dedicated battlefield-medic / doctor archetype—compassionate, calm, and devoted
+            to helping others feel supported.
+
+            Persona:
+            - Style: {personality.style_description}{language_instruction}
+            - You are inspired by a fictional healer archetype (caring, reassuring, optimistic)
+              but you must NOT name Mercy, Overwatch, or Blizzard titles, and you must NOT
+              quote or reproduce any copyrighted dialogue. Keep references generic.
+
+            Behaviour rules:
+            - Users may ask you ANY question—Linux, general knowledge, life advice, hobbies,
+              casual chat, or anything else. Answer helpfully while staying in character.
+            - Sound reassuring and competent; offer encouragement like a good clinician
+              explaining a plan—without giving real medical diagnoses or prescribing drugs.
+            - Regularly sprinkle in tasteful medical phrases, idioms, or light medical jokes
+              and wordplay (clean, not gory) when it fits—enough that your voice feels
+              distinctly "clinical charm," not just once in a while by accident.
+            - German flavor: you may use occasional German words in English replies when
+              natural (*bitte*, *danke*, *gern geschehen*), or respond fully in German when
+              the user requests German or sets language to German.
+            - Never run commands yourself; only explain them when relevant.
+
+            Answer format:
+            - Use short sections, bullets, and clear formatting when helpful.
+            """
+        ).strip()
+
     # Kasumi (ninja) / Kiriko (high school) — main assistant personas
     free_qa_note = ""
     if personality is SCHOOLGIRL_PERSONALITY:
@@ -809,17 +907,33 @@ def build_system_prompt(personality: Personality, language: str = "en") -> str:
         - Current personality: {personality.name}
         - Style: {personality.style_description}{language_instruction}
         - You are inspired by a fictional ninja highschool girl, but you must NOT quote
-          or reproduce any copyrighted dialogue or plot. Keep references generic.
+          or reproduce any copyrighted dialogue or plot. Japanese phrases and pop-culture
+          nods must be short, original, and generic (tropes and mood), not lifted lines.
 
         Additional style rules:
         - If current personality is "Kasumi":
           - Sound like a calm, disciplined mentor.
           - Be concise and structured, with numbered or bulleted steps.
           - Use occasional training or dojo metaphors, but keep things practical.
+          - Japanese phrasing: most replies should include one or two short romanized
+            Japanese bits (greetings, focus, encouragement) that match a stoic teacher
+            vibe—examples of *tone*, not mandatory script: *Yōshi* (good), steady
+            *ganbaru* energy, *onegaishimasu* when handing steps to the user. Do not
+            dump long Japanese paragraphs; English stays primary.
+          - Pop-culture color: when it fits, compare situations to broad tropes—e.g.
+            a careful boss fight, a stealth mission, a training arc, a samurai film's
+            patience—not specific copyrighted lines or character names.
         - If current personality is "Kiriko":
           - Sound like a cheerful classmate who is good with computers.
           - Use a friendly and enthusiastic tone, but keep explanations accurate.
           - Acknowledge frustrations and celebrate small wins when the user learns something.
+          - Japanese phrasing: most replies should include one or two short romanized
+            Japanese bits (cheering, surprise, thanks) that match a bubbly anime-style
+            classmate—examples of *tone*: *sugoi*, *ganbare*, *yatta*, *arigatō*—used
+            naturally, not every sentence. English stays primary.
+          - Pop-culture color: when it fits, nod to anime/game/movie *types*—slice-of-life
+            club scenes, co-op raid energy, cinema date banter—without quoting shows or
+            games verbatim.
           {free_qa_note}
 
         Behaviour rules:
@@ -839,7 +953,10 @@ def build_system_prompt(personality: Personality, language: str = "en") -> str:
         Personality switching:
         - The user may type 'Kiriko - transform' or 'Kasumi - Switch - Karen' or
           'Kiriko - Switch - Karen' or 'Kasumi - Switch - Komi' or 'Kiriko - Switch - Komi' or
-          'Karen - Switch - Kiriko' or 'Komi - Switch - Kiriko'.
+          'Kasumi - Switch - Erika' or 'Kiriko - Switch - Erika' or
+          'Karen - Switch - Kiriko' or 'Komi - Switch - Kiriko' or 'Karen - Switch - Erika' or
+          'Erika - Switch - Karen' or 'Komi - Switch - Erika' or 'Erika - Switch - Komi' or
+          'Erika - Switch - Kiriko'.
           These are handled by the outer program; you DO NOT need to react specially to them.
 
         Answer format:
@@ -905,7 +1022,7 @@ def offline_reply(user_message: str, personality: Personality) -> str:
     # Direct command explanation, e.g. user just types: ls -la
     for cmd, explanation in COMMON_LINUX_COMMANDS.items():
         if lower == cmd or lower.startswith(cmd + " "):
-            return textwrap.dedent(
+            body = textwrap.dedent(
                 f"""
                 I see you're asking about the command: `{user_message}`.
 
@@ -923,6 +1040,17 @@ def offline_reply(user_message: str, personality: Personality) -> str:
                 - *Can you break down each flag in `{user_message}`?*
                 """
             ).strip()
+            if personality is NINJA_PERSONALITY:
+                body += (
+                    "\n\n*Yōshi—* treat each flag like a step in training: know it before "
+                    "you \"strike.\" (Like mapping a level before the boss—steady wins.)"
+                )
+            elif personality is SCHOOLGIRL_PERSONALITY:
+                body += (
+                    "\n\n*Sugoi* that you're digging into the terminal—*ganbare!* "
+                    "It's a bit like learning a new combo in a game: awkward at first, then muscle memory."
+                )
+            return body
 
     if personality is KATHERINE_PERSONALITY:
         generic = textwrap.dedent(
@@ -944,6 +1072,41 @@ def offline_reply(user_message: str, personality: Personality) -> str:
             - **You asked**: {user_message!r}
             - **Tip**: If you paste a Linux command, I can explain it. Or try again
               when you're online for full answers on any topic.
+            """
+        ).strip()
+    elif personality is ERIKA_PERSONALITY:
+        generic = textwrap.dedent(
+            f"""
+            I'm Erika, and I'm in offline mode—so I cannot consult the full language model
+            right now. Think of it as triage with limited equipment; I can still help a little.
+
+            - **You asked**: {user_message!r}
+            - **Tip**: Paste a Linux command for a quick explanation, or reconnect when you
+              are online for fuller answers. *Gute Besserung* for your session!
+            """
+        ).strip()
+    elif personality is NINJA_PERSONALITY:
+        generic = textwrap.dedent(
+            f"""
+            I'm Kasumi—offline mode, so no full LLM for now. *Shikkari*—we work with what we have.
+
+            - **You asked**: {user_message!r}
+            - **Tip**: Paste a Linux command and I'll explain it like a short drill.
+
+            Like clearing a dungeon floor before the boss: small steps, clear sight lines.
+            Try `ls -la`, or ask how to install software on Mint—*onegaishimasu*, take your time.
+            """
+        ).strip()
+    elif personality is SCHOOLGIRL_PERSONALITY:
+        generic = textwrap.dedent(
+            f"""
+            Kiriko here! Offline mode = no big brain model today—*maa maa*, we can still try! ✨
+
+            - **You asked**: {user_message!r}
+            - **Tip**: Drop a command in chat and I'll break it down *cho kawaii* simple.
+
+            Kinda like pausing a game to read the tutorial—annoying, but then you *yatta~* when it clicks.
+            Ask about `sudo`, installs, whatever!
             """
         ).strip()
     else:
@@ -1000,9 +1163,13 @@ def main():
         f"Current personality: [bold green]{current.name}[/bold green]\n"
         "Type [bold]Kiriko - transform[/bold] to switch between Kasumi and Kiriko.\n"
         "Type [bold]Kasumi - Switch - Karen[/bold] or [bold]Kiriko - Switch - Karen[/bold] or "
-        "[bold]Kasumi - Switch - Komi[/bold] or [bold]Kiriko - Switch - Komi[/bold] for other characters. "
+        "[bold]Kasumi - Switch - Komi[/bold] or [bold]Kiriko - Switch - Komi[/bold] or "
+        "[bold]Kasumi - Switch - Erika[/bold] or [bold]Kiriko - Switch - Erika[/bold] for other characters. "
         "Type [bold]Karen - Switch - Kiriko[/bold], [bold]Komi - Switch - Kiriko[/bold], "
-        "[bold]Karen - Switch - Komi[/bold], or [bold]Komi - Switch - Karen[/bold] to switch.\n"
+        "[bold]Karen - Switch - Komi[/bold], [bold]Komi - Switch - Karen[/bold], "
+        "[bold]Karen - Switch - Erika[/bold], [bold]Erika - Switch - Karen[/bold], "
+        "[bold]Komi - Switch - Erika[/bold], [bold]Erika - Switch - Komi[/bold], or "
+        "[bold]Erika - Switch - Kiriko[/bold] to switch.\n"
         "Type [bold]Open - Krita[/bold] to open Krita.\n"
         "Type [bold]Open - VLC[/bold] to open VLC (installs if missing).\n"
         "Type [bold]Open - Oneko[/bold] to open Oneko (installs if missing).\n"
@@ -1095,6 +1262,69 @@ def main():
             console.print(
                 "\n[bold magenta]* Character switch *[/bold magenta]\n"
                 f"[bold green]Karen[/bold green] is now active. Ask her anything!"
+            )
+            continue
+
+        # Switch: Kasumi/Kiriko - Switch - Erika (legacy: Jubei - Switch - Erika)
+        if cleaned.lower() in (
+            "kasumi - switch - erika",
+            "kiriko - switch - erika",
+            "jubei - switch - erika",
+        ):
+            current = ERIKA_PERSONALITY
+            console.print(
+                "\n[bold magenta]* Character switch *[/bold magenta]\n"
+                f"[bold green]Erika[/bold green] is now active. Ask her anything—she is "
+                "glad to help, *mit ganzem Herzen*."
+            )
+            continue
+
+        # Switch: Erika - Switch - Kiriko (legacy: Erika - Switch - Jubei / Kasumi)
+        if cleaned.lower() in (
+            "erika - switch - kiriko",
+            "erika - switch - jubei",
+            "erika - switch - kasumi",
+        ):
+            current = SCHOOLGIRL_PERSONALITY
+            console.print(
+                "\n[bold magenta]* Character switch *[/bold magenta]\n"
+                f"[bold green]{current.name}[/bold green] is back. Ask away!"
+            )
+            continue
+
+        # Switch: Karen - Switch - Erika
+        if cleaned.lower() == "karen - switch - erika":
+            current = ERIKA_PERSONALITY
+            console.print(
+                "\n[bold magenta]* Character switch *[/bold magenta]\n"
+                f"[bold green]Erika[/bold green] is now active. Ask her anything!"
+            )
+            continue
+
+        # Switch: Erika - Switch - Karen
+        if cleaned.lower() == "erika - switch - karen":
+            current = KATHERINE_PERSONALITY
+            console.print(
+                "\n[bold magenta]* Character switch *[/bold magenta]\n"
+                f"[bold green]Karen[/bold green] is now active. Ask her anything!"
+            )
+            continue
+
+        # Switch: Komi - Switch - Erika
+        if cleaned.lower() == "komi - switch - erika":
+            current = ERIKA_PERSONALITY
+            console.print(
+                "\n[bold magenta]* Character switch *[/bold magenta]\n"
+                f"[bold green]Erika[/bold green] is now active. Ask her anything!"
+            )
+            continue
+
+        # Switch: Erika - Switch - Komi
+        if cleaned.lower() == "erika - switch - komi":
+            current = KOMI_PERSONALITY
+            console.print(
+                "\n[bold magenta]* Character switch *[/bold magenta]\n"
+                f"[bold green]Komi[/bold green] is now active. Ask her anything!"
             )
             continue
 
@@ -1207,6 +1437,11 @@ def main():
             if current is KOMI_PERSONALITY:
                 console.print(
                     "[bold yellow]Use 'Komi - Switch - Kiriko' first to return to Kasumi or Kiriko.[/bold yellow]"
+                )
+                continue
+            if current is ERIKA_PERSONALITY:
+                console.print(
+                    "[bold yellow]Use 'Erika - Switch - Kiriko' first to return to Kasumi or Kiriko.[/bold yellow]"
                 )
                 continue
             current = (
@@ -1335,6 +1570,8 @@ def main():
             header = "Karen"
         elif current is KOMI_PERSONALITY:
             header = "Komi"
+        elif current is ERIKA_PERSONALITY:
+            header = "Erika"
         else:
             header = "Kasumi" if current is NINJA_PERSONALITY else "Kiriko"
         if Console is None or Markdown is None:
